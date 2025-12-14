@@ -2267,7 +2267,7 @@ final class Part extends ProtoMessage {
 
   /// Optional. An opaque signature for the thought so it can be reused in
   /// subsequent requests.
-  final Uint8List thoughtSignature;
+  final String? thoughtSignature;
 
   /// Custom metadata associated with the Part.
   /// Agents using genai.Part as content representation may need to keep track
@@ -2285,10 +2285,9 @@ final class Part extends ProtoMessage {
     this.codeExecutionResult,
     this.videoMetadata,
     this.thought = false,
-    Uint8List? thoughtSignature,
+    this.thoughtSignature,
     this.partMetadata,
-  }) : thoughtSignature = thoughtSignature ?? Uint8List(0),
-       super(fullyQualifiedName);
+  }) : super(fullyQualifiedName);
 
   factory Part.fromJson(Object? j) {
     final json = j as Map<String, Object?>;
@@ -2330,8 +2329,8 @@ final class Part extends ProtoMessage {
         Object $1 => decodeBool($1),
       },
       thoughtSignature: switch (json['thoughtSignature']) {
-        null => Uint8List(0),
-        Object $1 => decodeBytes($1),
+        null => null,
+        Object $1 => decodeString($1),
       },
       partMetadata: switch (json['partMetadata']) {
         null => null,
@@ -2353,8 +2352,7 @@ final class Part extends ProtoMessage {
       'codeExecutionResult': codeExecutionResult!.toJson(),
     if (videoMetadata != null) 'videoMetadata': videoMetadata!.toJson(),
     if (thought.isNotDefault) 'thought': thought,
-    if (thoughtSignature.isNotDefault)
-      'thoughtSignature': encodeBytes(thoughtSignature),
+    if (thoughtSignature != null) 'thoughtSignature': thoughtSignature,
     if (partMetadata != null) 'partMetadata': partMetadata!.toJson(),
   };
 
